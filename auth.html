@@ -1,0 +1,1044 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#3b82f6" />
+    <link rel="apple-touch-icon" href="pwa_icon.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <title>Succes Class - Login</title>
+
+    <!-- Dependencies -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Configuration -->
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+            },
+            animation: {
+              "fade-in": "fadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards",
+              "slide-up": "slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards",
+            },
+            keyframes: {
+              fadeIn: {
+                "0%": { opacity: "0" },
+                "100%": { opacity: "1" },
+              },
+              slideUp: {
+                "0%": { opacity: "0", transform: "translateY(20px)" },
+                "100%": { opacity: "1", transform: "translateY(0)" },
+              },
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      :root {
+        --glass-bg: rgba(255, 255, 255, 0.86);
+        --glass-border: rgba(255, 255, 255, 0.6);
+        --glass-blur: blur(14px);
+        --shadow-soft: 0 12px 36px -14px rgba(15, 23, 42, 0.18);
+        --shadow-hard: 0 24px 48px -16px rgba(15, 23, 42, 0.22);
+        --surface: rgba(255, 255, 255, 0.92);
+        --surface-strong: rgba(255, 255, 255, 0.98);
+        --border-soft: rgba(15, 23, 42, 0.06);
+        --text-soft: #0f172a;
+        --text-muted: #64748b;
+        --ring-soft: rgba(59, 130, 246, 0.25);
+      }
+
+      html,
+      body {
+        height: 100%;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        overflow: hidden; /* Prevent body scroll, handle in containers */
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background:
+          radial-gradient(
+            1200px 800px at 10% -10%,
+            rgba(59, 130, 246, 0.18),
+            transparent 55%
+          ),
+          radial-gradient(
+            1000px 800px at 110% 10%,
+            rgba(14, 165, 233, 0.2),
+            transparent 60%
+          ),
+          linear-gradient(160deg, #f8fafc 0%, #eef2ff 50%, #e0f2fe 100%);
+        -webkit-tap-highlight-color: transparent;
+        color: var(--text-soft);
+        font-size: 16px;
+        line-height: 1.6;
+        letter-spacing: 0.01em;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+        overscroll-behavior: none;
+      }
+
+      /* Custom Scrollbar for Sections */
+      .custom-scrollbar {
+        -webkit-overflow-scrolling: touch;
+      }
+      .custom-scrollbar::-webkit-scrollbar {
+        width: 6px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb {
+        background-color: rgba(0, 0, 0, 0.1);
+        border-radius: 10px;
+      }
+
+      .input-glass {
+        background: rgba(255, 255, 255, 0.72);
+        -webkit-backdrop-filter: blur(8px);
+        backdrop-filter: blur(8px);
+        border: 1px solid var(--border-soft);
+        box-shadow:
+          inset 0 2px 4px rgba(15, 23, 42, 0.03),
+          0 6px 16px -10px rgba(15, 23, 42, 0.25);
+        transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .input-glass:focus {
+        background: var(--surface-strong);
+        border-color: rgba(14, 165, 233, 0.5);
+        box-shadow: 0 0 0 5px var(--ring-soft);
+        outline: none;
+      }
+
+      #qr-reader {
+        width: 100%;
+        min-height: 260px;
+      }
+
+      #qr-reader video,
+      #qr-reader canvas {
+        width: 100% !important;
+        height: auto !important;
+        border-radius: 1rem;
+      }
+
+      .btn-modern {
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        box-shadow:
+          0 10px 24px -18px rgba(15, 23, 42, 0.5),
+          inset 0 1px 0 rgba(255, 255, 255, 0.35);
+        transition:
+          transform 0.12s ease,
+          box-shadow 0.2s ease,
+          background 0.2s ease;
+      }
+
+      .btn-modern:hover {
+        transform: translateY(-1px);
+        box-shadow: var(--shadow-soft);
+      }
+
+      .btn-modern:focus-visible {
+        outline: none;
+        box-shadow:
+          0 0 0 4px var(--ring-soft),
+          var(--shadow-soft);
+      }
+
+      .btn-modern:active {
+        transform: scale(0.97);
+      }
+
+      .delay-100 {
+        animation-delay: 0.1s;
+      }
+
+      .delay-200 {
+        animation-delay: 0.2s;
+      }
+
+      .view-transition {
+        transition:
+          opacity 0.4s ease,
+          transform 0.4s ease;
+      }
+
+      .view-hidden {
+        opacity: 0;
+        pointer-events: none;
+        position: absolute;
+        inset: 0;
+        transform: scale(0.98);
+        z-index: -1;
+      }
+
+      .view-active {
+        opacity: 1;
+        pointer-events: auto;
+        position: relative;
+        transform: scale(1);
+        z-index: 10;
+      }
+
+      /* Install Banner */
+      .install-banner {
+        background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+        animation: slideDown 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+
+      @keyframes slideDown {
+        0% {
+          transform: translateY(-100%);
+          opacity: 0;
+        }
+        100% {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+
+      .install-banner.hidden {
+        display: none;
+      }
+
+      #toast-container > div {
+        background: rgba(255, 255, 255, 0.9) !important;
+        color: var(--text-soft) !important;
+        border: 1px solid rgba(15, 23, 42, 0.08);
+        box-shadow: 0 12px 30px -18px rgba(15, 23, 42, 0.45);
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
+      }
+    </style>
+  </head>
+
+  <body class="antialiased text-gray-800">
+    <!-- Install App Banner -->
+    <div
+      id="install-banner"
+      class="install-banner hidden fixed top-0 left-0 right-0 z-50 px-4 py-3 shadow-lg"
+    >
+      <div class="max-w-lg mx-auto flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <img
+            src="pwa_icon.png"
+            alt="Succes"
+            class="w-10 h-10 rounded-lg shadow-md"
+          />
+          <div class="text-white">
+            <p class="font-semibold text-sm">Install Succes</p>
+            <p class="text-xs text-white/70">Add to home screen</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button
+            onclick="Auth.dismissInstall()"
+            class="text-white/70 hover:text-white px-2 py-1 text-sm"
+          >
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+          <button
+            onclick="Auth.installApp()"
+            class="bg-white text-blue-600 font-semibold px-4 py-2 rounded-lg text-sm shadow-md hover:bg-blue-50 transition-all"
+          >
+            Install
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div
+      id="toast-container"
+      class="fixed top-4 left-0 right-0 z-50 pointer-events-none flex flex-col items-center gap-2 p-4"
+    ></div>
+
+    <!-- MAIN APP CONTAINER - Full Screen, Vertically Scrollable Content -->
+    <main id="app" class="relative w-full h-[100dvh] bg-white overflow-hidden">
+      <!-- ================= SCREEN 1: ENTRY (Role Selection + Student Form) ================= -->
+      <section
+        id="view-entry"
+        class="view-active w-full h-full flex flex-col p-8 transition-all duration-500 overflow-y-auto custom-scrollbar"
+      >
+        <!-- Header/Logo -->
+        <div
+          class="flex-1 flex flex-col items-center justify-center space-y-6 animate-slide-up py-8"
+        >
+          <div class="relative w-28 h-28">
+            <img
+              src="pwa_icon.png"
+              alt="Succes Class Logo"
+              class="w-full h-full object-contain rounded-2xl shadow-lg"
+            />
+            <div
+              class="absolute -right-2 -top-2 bg-red-50 text-red-500 text-[10px] font-bold px-1.5 py-0.5 rounded-md border border-red-100"
+            >
+              1.0
+            </div>
+          </div>
+        </div>
+
+        <!-- Student Login Form -->
+        <div
+          id="form-student"
+          class="w-full space-y-5 mb-4 animate-slide-up delay-100"
+        >
+          <div class="group">
+            <label
+              for="login-code"
+              class="block text-sm font-semibold text-gray-500 mb-1.5 ml-1"
+              >Conversation Code</label
+            >
+            <div class="relative flex gap-2">
+              <input
+                id="login-code"
+                type="text"
+                placeholder="Enter conversation code"
+                class="input-glass flex-1 px-4 py-3.5 rounded-lg text-base font-medium text-gray-800 placeholder-gray-400 bg-gray-50/50 border-gray-200 focus:bg-white transition-all"
+              />
+              <button
+                id="scan-qr-btn"
+                type="button"
+                onclick="Auth.openQRScanner()"
+                title="Scan QR code"
+                aria-label="Scan QR code"
+                class="w-12 flex items-center justify-center bg-gray-100 rounded-lg text-gray-500 text-2xl hover:bg-gray-200 transition-colors"
+              >
+                <i class="fa-solid fa-qrcode"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="group">
+            <label
+              for="login-name"
+              class="block text-sm font-semibold text-gray-500 mb-1.5 ml-1"
+              >Username</label
+            >
+            <input
+              id="login-name"
+              type="text"
+              placeholder="Enter Username"
+              class="input-glass w-full px-4 py-3.5 rounded-lg text-base font-medium text-gray-800 placeholder-gray-400 bg-gray-50/50 border-gray-200 focus:bg-white"
+            />
+          </div>
+
+          <div class="group">
+            <label
+              for="login-lang"
+              class="block text-sm font-semibold text-gray-500 mb-1.5 ml-1"
+              >Receiving Language</label
+            >
+            <div class="relative">
+              <select
+                id="login-lang"
+                title="Select your receiving language"
+                class="input-glass w-full px-4 py-3.5 rounded-lg text-base font-medium text-gray-800 appearance-none bg-gray-50/50 border-gray-200 focus:bg-white pr-10 truncate"
+              >
+                <!-- Populated dynamically -->
+              </select>
+              <i
+                class="fa-solid fa-caret-down absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none"
+              ></i>
+            </div>
+          </div>
+
+          <button
+            onclick="Auth.handleStudentLogin()"
+            class="btn-modern w-full bg-[#0ea5e9] hover:bg-[#0284c7] text-white font-semibold py-3.5 rounded-lg shadow-lg shadow-blue-500/20 flex items-center justify-center gap-2 mt-4 text-lg"
+          >
+            <span>Join Conversation</span>
+          </button>
+        </div>
+
+        <!-- Footer / Teacher Toggle -->
+        <div
+          id="login-footer"
+          class="text-center animate-slide-up mt-auto pt-8 pb-4 delay-200"
+        >
+          <button
+            onclick="Auth.showTeacherLogin()"
+            class="w-full py-3.5 rounded-lg font-semibold text-white bg-[#22c55e] hover:bg-[#16a34a] shadow-lg shadow-green-500/20 transition-all flex items-center justify-center gap-2"
+          >
+            <span>Teacher</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ================= SCREEN 2: TEACHER LOGIN ================= -->
+      <section
+        id="view-teacher-login"
+        class="view-hidden w-full h-full flex flex-col p-8 transition-all duration-500 overflow-y-auto custom-scrollbar"
+      >
+        <!-- Header/Logo -->
+        <div
+          class="flex-1 flex flex-col items-center justify-center space-y-6 animate-slide-up py-8"
+        >
+          <div class="relative w-24 h-24">
+            <img
+              src="pwa_icon.png"
+              alt="Succes Class Logo"
+              class="w-full h-full object-contain rounded-2xl shadow-lg"
+            />
+          </div>
+          <div class="text-center">
+            <h2 class="text-xl font-bold text-gray-900">Teacher Login</h2>
+            <p class="text-sm text-gray-500 mt-1">
+              Sign in to start your session
+            </p>
+          </div>
+        </div>
+
+        <!-- Teacher Login Form -->
+        <div class="w-full space-y-5 mb-4 animate-slide-up pb-4">
+          <div class="group">
+            <label
+              class="block text-sm font-semibold text-gray-500 mb-1.5 ml-1"
+              for="teacher-email"
+              >Email</label
+            >
+            <input
+              id="teacher-email"
+              type="email"
+              value="teacher@adahconnect.com"
+              placeholder="Email"
+              title="Teacher Email"
+              class="input-glass w-full px-4 py-3.5 rounded-lg text-base font-medium text-gray-800 placeholder-gray-400 bg-gray-50/50 border-gray-200 focus:bg-white"
+            />
+          </div>
+          <div class="group">
+            <label
+              class="block text-sm font-semibold text-gray-500 mb-1.5 ml-1"
+              for="teacher-pw"
+              >Password</label
+            >
+            <input
+              id="teacher-pw"
+              type="password"
+              value="teacher456321"
+              placeholder="Password"
+              title="Teacher Password"
+              class="input-glass w-full px-4 py-3.5 rounded-lg text-base font-medium text-gray-800 placeholder-gray-400 bg-gray-50/50 border-gray-200 focus:bg-white"
+            />
+          </div>
+          <div class="group">
+            <label
+              for="teacher-lang"
+              class="block text-sm font-semibold text-gray-500 mb-1.5 ml-1"
+              >Language</label
+            >
+            <div class="relative">
+              <select
+                id="teacher-lang"
+                title="Select your instruction language"
+                class="input-glass w-full px-4 py-3.5 rounded-lg text-base font-medium text-gray-800 appearance-none bg-gray-50/50 border-gray-200 focus:bg-white pr-10 truncate"
+              >
+                <!-- Populated dynamically -->
+              </select>
+              <i
+                class="fa-solid fa-caret-down absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none"
+              ></i>
+            </div>
+          </div>
+
+          <button
+            onclick="Auth.handleTeacherLogin()"
+            class="btn-modern w-full bg-[#22c55e] hover:bg-[#16a34a] text-white font-semibold py-3.5 rounded-lg shadow-lg shadow-green-500/20 flex items-center justify-center gap-2 mt-4 text-lg"
+          >
+            <span>Login & Start</span>
+          </button>
+          <button
+            onclick="Auth.showStudentLogin()"
+            class="w-full py-2 text-sm font-semibold text-gray-400 hover:text-gray-600"
+          >
+            <i class="fa-solid fa-arrow-left mr-1"></i> Back to Student Login
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================= QR SCANNER MODAL ================= -->
+    <div id="qr-modal" class="fixed inset-0 z-50 hidden">
+      <div
+        class="absolute inset-0 bg-gray-900/50 backdrop-blur-sm"
+        onclick="Auth.closeQRScanner()"
+        role="button"
+        tabindex="0"
+        aria-label="Close QR scanner"
+        onkeydown="
+          if (event.key === 'Enter' || event.key === 'Escape')
+            Auth.closeQRScanner();
+        "
+      ></div>
+
+      <div
+        class="absolute bottom-0 left-0 right-0 md:top-1/2 md:left-1/2 md:bottom-auto md:w-full md:max-w-md md:-translate-x-1/2 md:-translate-y-1/2 transition-transform transform"
+      >
+        <div class="bg-white rounded-t-2xl md:rounded-2xl shadow-2xl p-6">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-lg font-bold text-gray-900">Scan QR Code</h3>
+            <button
+              onclick="Auth.closeQRScanner()"
+              title="Close scanner"
+              aria-label="Close scanner"
+              class="w-9 h-9 rounded-full bg-gray-100 text-gray-600 flex items-center justify-center hover:bg-gray-200"
+            >
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+          <p class="text-sm text-gray-500 mb-4">
+            Point your camera at the teacher's QR code.
+          </p>
+          <div
+            id="qr-reader"
+            class="w-full rounded-2xl bg-gray-100 overflow-hidden border border-gray-200"
+          ></div>
+          <button
+            onclick="Auth.closeQRScanner()"
+            class="w-full mt-5 py-3 text-sm font-semibold text-gray-600 bg-gray-100 rounded-xl hover:bg-gray-200 transition-colors"
+          >
+            Cancel
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= LOGIC ================= -->
+    <script>
+      // --- LANGUAGES ---
+      const LANGUAGES = [
+        { code: "nl-BE", name: "Flemish", flag: "🇧🇪" },
+        { code: "ab", name: "Abkhaz", flag: "🇬🇪" },
+        { code: "ace", name: "Acehnese", flag: "🇮🇩" },
+        { code: "ach", name: "Acholi", flag: "🇺🇬" },
+        { code: "aa", name: "Afar", flag: "🇪🇹" },
+        { code: "af", name: "Afrikaans", flag: "🇿🇦" },
+        { code: "sq", name: "Albanian", flag: "🇦🇱" },
+        { code: "alu", name: "Alur", flag: "🇨🇬" },
+        { code: "am", name: "Amharic", flag: "🇪🇹" },
+        { code: "ar", name: "Arabic", flag: "🇸🇦" },
+        { code: "hy", name: "Armenian", flag: "🇦🇲" },
+        { code: "as", name: "Assamese", flag: "🇮🇳" },
+        { code: "av", name: "Avar", flag: "🇷🇺" },
+        { code: "awa", name: "Awadhi", flag: "🇮🇳" },
+        { code: "ay", name: "Aymara", flag: "🇧🇴" },
+        { code: "az", name: "Azerbaijani", flag: "🇦🇿" },
+        { code: "ban", name: "Balinese", flag: "🇮🇩" },
+        { code: "bal", name: "Baluchi", flag: "🇵🇰" },
+        { code: "bm", name: "Bambara", flag: "🇲🇱" },
+        { code: "bau", name: "Baoulé", flag: "🇨🇮" },
+        { code: "ba", name: "Bashkir", flag: "🇷🇺" },
+        { code: "eu", name: "Basque", flag: "🇪🇸" },
+        { code: "btk", name: "Batak Karo", flag: "🇮🇩" },
+        { code: "bts", name: "Batak Simalungun", flag: "🇮🇩" },
+        { code: "bbc", name: "Batak Toba", flag: "🇮🇩" },
+        { code: "be", name: "Belarusian", flag: "🇧🇾" },
+        { code: "bem", name: "Bemba", flag: "🇿🇲" },
+        { code: "bn", name: "Bengali", flag: "🇧🇩" },
+        { code: "btv", name: "Betawi", flag: "🇮🇩" },
+        { code: "bho", name: "Bhojpuri", flag: "🇮🇳" },
+        { code: "bik", name: "Bikol", flag: "🇵🇭" },
+        { code: "bs", name: "Bosnian", flag: "🇧🇦" },
+        { code: "br", name: "Breton", flag: "🇫🇷" },
+        { code: "bg", name: "Bulgarian", flag: "🇧🇬" },
+        { code: "bua", name: "Buryat", flag: "🇷🇺" },
+        { code: "yue", name: "Cantonese", flag: "🇭🇰" },
+        { code: "ca", name: "Catalan", flag: "🇪🇸" },
+        { code: "ceb", name: "Cebuano", flag: "🇵🇭" },
+        { code: "ch", name: "Chamorro", flag: "🇬🇺" },
+        { code: "ce", name: "Chechen", flag: "🇷🇺" },
+        { code: "ny", name: "Chichewa", flag: "🇲🇼" },
+        { code: "zh-CN", name: "Chinese (Simplified)", flag: "🇨🇳" },
+        { code: "zh-TW", name: "Chinese (Traditional)", flag: "🇹🇼" },
+        { code: "chk", name: "Chuukese", flag: "🇫🇲" },
+        { code: "cv", name: "Chuvash", flag: "🇷🇺" },
+        { code: "co", name: "Corsican", flag: "🇫🇷" },
+        { code: "crh", name: "Crimean Tatar (Latin)", flag: "🇺🇦" },
+        { code: "hr", name: "Croatian", flag: "🇭🇷" },
+        { code: "cs", name: "Czech", flag: "🇨🇿" },
+        { code: "da", name: "Danish", flag: "🇩🇰" },
+        { code: "prs", name: "Dari", flag: "🇦🇫" },
+        { code: "dv", name: "Dhivehi", flag: "🇲🇻" },
+        { code: "din", name: "Dinka", flag: "🇸🇸" },
+        { code: "doi", name: "Dogri", flag: "🇮🇳" },
+        { code: "nl", name: "Dutch", flag: "🇳🇱" },
+        { code: "dyu", name: "Dyula", flag: "🇨🇮" },
+        { code: "dz", name: "Dzongkha", flag: "🇧🇹" },
+        { code: "en", name: "English", flag: "🇺🇸" },
+        { code: "eo", name: "Esperanto", flag: "🌍" },
+        { code: "et", name: "Estonian", flag: "🇪🇪" },
+        { code: "ee", name: "Ewe", flag: "🇬🇭" },
+        { code: "fo", name: "Faroese", flag: "🇫🇴" },
+        { code: "fj", name: "Fijian", flag: "🇫🇯" },
+        { code: "fil", name: "Filipino", flag: "🇵🇭" },
+        { code: "fi", name: "Finnish", flag: "🇫🇮" },
+        { code: "fon", name: "Fon", flag: "🇧🇯" },
+        { code: "fr", name: "French", flag: "🇫🇷" },
+        { code: "fr-CA", name: "French (Canada)", flag: "🇨🇦" },
+        { code: "fy", name: "Frisian", flag: "🇳🇱" },
+        { code: "fur", name: "Friulian", flag: "🇮🇹" },
+        { code: "ff", name: "Fulani", flag: "🇸🇳" },
+        { code: "gaa", name: "Ga", flag: "🇬🇭" },
+        { code: "gl", name: "Galician", flag: "🇪🇸" },
+        { code: "ka", name: "Georgian", flag: "🇬🇪" },
+        { code: "de", name: "German", flag: "🇩🇪" },
+        { code: "el", name: "Greek", flag: "🇬🇷" },
+        { code: "gn", name: "Guarani", flag: "🇵🇾" },
+        { code: "gu", name: "Gujarati", flag: "🇮🇳" },
+        { code: "ht", name: "Haitian Creole", flag: "🇭🇹" },
+        { code: "ccp", name: "Hakha Chin", flag: "🇲🇲" },
+        { code: "ha", name: "Hausa", flag: "🇳🇬" },
+        { code: "haw", name: "Hawaiian", flag: "🇺🇸" },
+        { code: "he", name: "Hebrew", flag: "🇮🇱" },
+        { code: "hil", name: "Hiligaynon", flag: "🇵🇭" },
+        { code: "hi", name: "Hindi", flag: "🇮🇳" },
+        { code: "hmn", name: "Hmong", flag: "🇨🇳" },
+        { code: "hu", name: "Hungarian", flag: "🇭🇺" },
+        { code: "iba", name: "Iban", flag: "🇲🇾" },
+        { code: "is", name: "Icelandic", flag: "🇮🇸" },
+        { code: "ig", name: "Igbo", flag: "🇳🇬" },
+        { code: "ilo", name: "Ilocano", flag: "🇵🇭" },
+        { code: "id", name: "Indonesian", flag: "🇮🇩" },
+        { code: "iu", name: "Inuktut", flag: "🇨🇦" },
+        { code: "ga", name: "Irish", flag: "🇮🇪" },
+        { code: "it", name: "Italian", flag: "🇮🇹" },
+        { code: "jam", name: "Jamaican Patois", flag: "🇯🇲" },
+        { code: "ja", name: "Japanese", flag: "🇯🇵" },
+        { code: "jv", name: "Javanese", flag: "🇮🇩" },
+        { code: "kac", name: "Jingpo", flag: "🇲🇲" },
+        { code: "kl", name: "Kalaallisut", flag: "🇬🇱" },
+        { code: "kn", name: "Kannada", flag: "🇮🇳" },
+        { code: "kr", name: "Kanuri", flag: "🇳🇬" },
+        { code: "pam", name: "Kapampangan", flag: "🇵🇭" },
+        { code: "kk", name: "Kazakh", flag: "🇰🇿" },
+        { code: "kha", name: "Khasi", flag: "🇮🇳" },
+        { code: "km", name: "Khmer", flag: "🇰🇭" },
+        { code: "kg", name: "Kikongo", flag: "🇨🇬" },
+        { code: "rw", name: "Kinyarwanda", flag: "🇷🇼" },
+        { code: "ko", name: "Korean", flag: "🇰🇷" },
+        { code: "kri", name: "Krio", flag: "🇸🇱" },
+        { code: "ku", name: "Kurdish (Kurmanji)", flag: "🇹🇷" },
+        { code: "ckb", name: "Kurdish (Sorani)", flag: "🇮🇶" },
+        { code: "ky", name: "Kyrgyz", flag: "🇰🇬" },
+        { code: "lo", name: "Lao", flag: "🇱🇦" },
+        { code: "la", name: "Latin", flag: "🇻🇦" },
+        { code: "lv", name: "Latvian", flag: "🇱🇻" },
+        { code: "ln", name: "Lingala", flag: "🇨🇩" },
+        { code: "lt", name: "Lithuanian", flag: "🇱🇹" },
+        { code: "lg", name: "Luganda", flag: "🇺🇬" },
+        { code: "luo", name: "Luo", flag: "🇰🇪" },
+        { code: "lb", name: "Luxembourgish", flag: "🇱🇺" },
+        { code: "mk", name: "Macedonian", flag: "🇲🇰" },
+        { code: "mad", name: "Madurese", flag: "🇮🇩" },
+        { code: "mai", name: "Maithili", flag: "🇮🇳" },
+        { code: "mg", name: "Malagasy", flag: "🇲🇬" },
+        { code: "ms", name: "Malay", flag: "🇲🇾" },
+        { code: "ml", name: "Malayalam", flag: "🇮🇳" },
+        { code: "mt", name: "Maltese", flag: "🇲🇹" },
+        { code: "gv", name: "Manx", flag: "🇮🇲" },
+        { code: "mi", name: "Maori", flag: "🇳🇿" },
+        { code: "mr", name: "Marathi", flag: "🇮🇳" },
+        { code: "mh", name: "Marshallese", flag: "🇲🇭" },
+        { code: "mn", name: "Mongolian", flag: "🇲🇳" },
+        { code: "my", name: "Myanmar (Burmese)", flag: "🇲🇲" },
+        { code: "ne", name: "Nepali", flag: "🇳🇵" },
+        { code: "no", name: "Norwegian", flag: "🇳🇴" },
+        { code: "or", name: "Odia (Oriya)", flag: "🇮🇳" },
+        { code: "om", name: "Oromo", flag: "🇪🇹" },
+        { code: "ps", name: "Pashto", flag: "🇦🇫" },
+        { code: "fa", name: "Persian", flag: "🇮🇷" },
+        { code: "pl", name: "Polish", flag: "🇵🇱" },
+        { code: "pt-BR", name: "Portuguese (Brazil)", flag: "🇧🇷" },
+        { code: "pt-PT", name: "Portuguese (Portugal)", flag: "🇵🇹" },
+        { code: "pa", name: "Punjabi", flag: "🇮🇳" },
+        { code: "qu", name: "Quechua", flag: "🇵🇪" },
+        { code: "ro", name: "Romanian", flag: "🇷🇴" },
+        { code: "rn", name: "Rundi", flag: "🇧🇮" },
+        { code: "ru", name: "Russian", flag: "🇷🇺" },
+        { code: "sm", name: "Samoan", flag: "🇼🇸" },
+        { code: "sg", name: "Sango", flag: "🇨🇫" },
+        { code: "sa", name: "Sanskrit", flag: "🇮🇳" },
+        { code: "gd", name: "Scots Gaelic", flag: "🏴󠁧󠁢󠁳󠁣󠁴󠁿" },
+        { code: "nso", name: "Sepedi", flag: "🇿🇦" },
+        { code: "sr", name: "Serbian", flag: "🇷🇸" },
+        { code: "st", name: "Sesotho", flag: "🇿🇦" },
+        { code: "sn", name: "Shona", flag: "🇿🇼" },
+        { code: "sd", name: "Sindhi", flag: "🇵🇰" },
+        { code: "si", name: "Sinhala", flag: "🇱🇰" },
+        { code: "sk", name: "Slovak", flag: "🇸🇰" },
+        { code: "sl", name: "Slovenian", flag: "🇸🇮" },
+        { code: "so", name: "Somali", flag: "🇸🇴" },
+        { code: "es", name: "Spanish", flag: "🇪🇸" },
+        { code: "su", name: "Sundanese", flag: "🇮🇩" },
+        { code: "sw", name: "Swahili", flag: "🇰🇪" },
+        { code: "ss", name: "Swati", flag: "🇸🇿" },
+        { code: "sv", name: "Swedish", flag: "🇸🇪" },
+        { code: "ty", name: "Tahitian", flag: "🇵🇫" },
+        { code: "tg", name: "Tajik", flag: "🇹🇯" },
+        { code: "ta", name: "Tamil", flag: "🇮🇳" },
+        { code: "tt", name: "Tatar", flag: "🇷🇺" },
+        { code: "te", name: "Telugu", flag: "🇮🇳" },
+        { code: "th", name: "Thai", flag: "🇹🇭" },
+        { code: "bo", name: "Tibetan", flag: "🇨🇳" },
+        { code: "ti", name: "Tigrinya", flag: "🇪🇷" },
+        { code: "to", name: "Tongan", flag: "🇹🇴" },
+        { code: "ts", name: "Tsonga", flag: "🇿🇦" },
+        { code: "tn", name: "Tswana", flag: "🇿🇦" },
+        { code: "tr", name: "Turkish", flag: "🇹🇷" },
+        { code: "tk", name: "Turkmen", flag: "🇹🇲" },
+        { code: "ak", name: "Twi", flag: "🇬🇭" },
+        { code: "uk", name: "Ukrainian", flag: "🇺🇦" },
+        { code: "ur", name: "Urdu", flag: "🇵🇰" },
+        { code: "ug", name: "Uyghur", flag: "🇨🇳" },
+        { code: "uz", name: "Uzbek", flag: "🇺🇿" },
+        { code: "ve", name: "Venda", flag: "🇿🇦" },
+        { code: "vi", name: "Vietnamese", flag: "🇻🇳" },
+        { code: "cy", name: "Welsh", flag: "🏴󠁧󠁢󠁷󠁬󠁳󠁿" },
+        { code: "wo", name: "Wolof", flag: "🇸🇳" },
+        { code: "xh", name: "Xhosa", flag: "🇿🇦" },
+        { code: "yi", name: "Yiddish", flag: "🇮🇱" },
+        { code: "yo", name: "Yoruba", flag: "🇳🇬" },
+        { code: "zu", name: "Zulu", flag: "🇿🇦" },
+      ];
+
+      // --- AUTH CONTROLLER ---
+      let deferredPrompt = null;
+
+      const Auth = {
+        qrScanner: null,
+        qrActive: false,
+        init() {
+          try {
+            this.checkInstallState();
+          } catch (e) {
+            console.log("Install check skipped");
+          }
+          const ops = LANGUAGES.map(
+            (l) =>
+              `<option value="${l.code}" ${l.code === "nl-BE" ? "selected" : ""}>${l.flag || ""} ${l.name}</option>`,
+          ).join("");
+          document.getElementById("login-lang").innerHTML = ops;
+          document.getElementById("teacher-lang").innerHTML = ops;
+
+          const saved = localStorage.getItem("orbit_session");
+          if (saved) {
+            try {
+              const data = JSON.parse(saved);
+              if (data.role && data.room) {
+                globalThis.location.href = "index.html";
+                return;
+              }
+            } catch (e) {
+              console.warn("Session save failed", e);
+            }
+          }
+
+          this.prefillFromUrl();
+
+          // Add real-time room code listener for name generation
+          const codeInput = document.getElementById("login-code");
+          if (codeInput) {
+            codeInput.addEventListener("input", (e) => {
+              const val = e.target.value;
+              if (val.length >= 4) {
+                this.applyRoomCode(val);
+              }
+            });
+          }
+        },
+
+        prefillFromUrl() {
+          const params = new URLSearchParams(globalThis.location.search);
+          const room = params.get("room") || params.get("code");
+          if (room) this.applyRoomCode(room);
+        },
+
+        generateStudentName(code) {
+          const digits = String(code || "").replace(/\D/g, "").slice(-4);
+          const fallback = Math.floor(100 + Math.random() * 900);
+          return `Student ${digits || fallback}`;
+        },
+
+        normalizeRoomCode(value) {
+          let raw = String(value || "").trim();
+          if (!raw) return "";
+          try {
+            const url = new URL(raw);
+            raw = url.searchParams.get("room") || url.searchParams.get("code") || "";
+          } catch (e) {
+            // Not a URL, continue
+          }
+          const match = String(raw || "").match(/[A-Za-z0-9]{4,}/);
+          const code = (match ? match[0] : raw || "").trim();
+          return code.toUpperCase();
+        },
+
+        parseQrText(text) {
+          if (!text) return "";
+          let code = "";
+          try {
+            const url = new URL(text);
+            code = url.searchParams.get("room") || url.searchParams.get("code") || "";
+          } catch (e) {
+            const match = String(text).match(/RM\d{4,}/i);
+            code = match ? match[0] : text;
+          }
+          return this.normalizeRoomCode(code);
+        },
+
+        applyRoomCode(rawCode) {
+          const code = this.normalizeRoomCode(rawCode);
+          if (!code) return;
+          const codeInput = document.getElementById("login-code");
+          if (codeInput) codeInput.value = code;
+          const nameInput = document.getElementById("login-name");
+          if (nameInput && !nameInput.value.trim()) {
+            nameInput.value = this.generateStudentName(code);
+          }
+        },
+
+        async openQRScanner() {
+          if (!globalThis.Html5Qrcode) {
+            this.showToast("QR scanner unavailable", "error");
+            return;
+          }
+          const modal = document.getElementById("qr-modal");
+          if (!modal) return;
+          modal.classList.remove("hidden");
+
+          if (!this.qrScanner) {
+            this.qrScanner = new Html5Qrcode("qr-reader");
+          }
+          if (this.qrActive) return;
+
+          try {
+            this.qrActive = true;
+            await this.qrScanner.start(
+              { facingMode: "environment" },
+              { fps: 10, qrbox: { width: 220, height: 220 }, aspectRatio: 1 },
+              (decodedText) => {
+                const code = this.parseQrText(decodedText);
+                if (code) {
+                  this.applyRoomCode(code);
+                  this.showToast("QR code captured", "success");
+                  this.closeQRScanner();
+                }
+              },
+              () => {},
+            );
+          } catch (e) {
+            this.showToast("Camera access denied", "error");
+            this.qrActive = false;
+            this.closeQRScanner(true);
+          }
+        },
+
+        async closeQRScanner(skipStop = false) {
+          const modal = document.getElementById("qr-modal");
+          if (modal) modal.classList.add("hidden");
+          if (this.qrScanner && this.qrActive && !skipStop) {
+            try {
+              await this.qrScanner.stop();
+            } catch (e) {
+              // Ignore stop errors
+            }
+            try {
+              this.qrScanner.clear();
+            } catch (e) {
+              // Ignore clear errors
+            }
+          }
+          this.qrActive = false;
+        },
+
+        switchView(viewId) {
+          document.querySelectorAll("section").forEach((el) => {
+            el.classList.remove("view-active");
+            el.classList.add("view-hidden");
+          });
+          const target = document.getElementById(viewId);
+          setTimeout(() => {
+            target.classList.remove("view-hidden");
+            target.classList.add("view-active");
+          }, 50);
+        },
+
+        showTeacherLogin() {
+          this.switchView("view-teacher-login");
+        },
+
+        showStudentLogin() {
+          this.switchView("view-entry");
+        },
+
+        showToast(msg, type = "info") {
+          const container = document.getElementById("toast-container");
+          const toast = document.createElement("div");
+          const colors = {
+            info: "bg-gray-800 text-white",
+            success: "bg-green-600 text-white",
+            error: "bg-red-500 text-white",
+          };
+          toast.className = `${colors[type]} px-4 py-2 rounded-lg shadow-xl text-sm font-semibold transform transition-all duration-300 translate-y-[-20px] opacity-0 flex items-center gap-2`;
+          toast.innerHTML =
+            type === "success"
+              ? `<i class="fa-solid fa-check-circle"></i> ${msg}`
+              : msg;
+          container.appendChild(toast);
+          requestAnimationFrame(() =>
+            toast.classList.remove("translate-y-[-20px]", "opacity-0"),
+          );
+          setTimeout(() => {
+            toast.classList.add("opacity-0", "translate-y-[-10px]");
+            setTimeout(() => toast.remove(), 300);
+          }, 3000);
+        },
+
+        handleStudentLogin() {
+          const code = document
+            .getElementById("login-code")
+            .value.trim()
+            .toUpperCase();
+          const name = document.getElementById("login-name").value.trim();
+          const lang = document.getElementById("login-lang").value;
+
+          if (!code) {
+            this.showToast("Please enter room code", "error");
+            return;
+          }
+          
+          let finalName = name;
+          if (!finalName) {
+            finalName = this.generateStudentName(code);
+            const nameInput = document.getElementById("login-name");
+            if (nameInput) nameInput.value = finalName;
+            this.showToast(`Joining as ${finalName}`, "info");
+          }
+
+          const session = {
+            role: "student",
+            room: code,
+            name: name,
+            lang: lang,
+            currentView: "view-student",
+          };
+          localStorage.setItem("orbit_session", JSON.stringify(session));
+          this.showToast("Joining classroom...", "success");
+
+          setTimeout(() => {
+            globalThis.location.href = "index.html";
+          }, 500);
+        },
+
+        handleTeacherLogin() {
+          const email = document.getElementById("teacher-email").value.trim();
+          const pw = document.getElementById("teacher-pw").value;
+          const lang = document.getElementById("teacher-lang").value;
+
+          if (email !== "teacher@adahconnect.com" || pw !== "teacher456321") {
+            this.showToast("Invalid credentials", "error");
+            return;
+          }
+
+          const roomCode = "RM" + Math.floor(1000 + Math.random() * 9000);
+
+          const session = {
+            role: "teacher",
+            room: roomCode,
+            name: "Teacher",
+            lang: lang,
+            currentView: "view-lobby",
+          };
+          localStorage.setItem("orbit_session", JSON.stringify(session));
+          this.showToast("Login successful!", "success");
+
+          setTimeout(() => {
+            globalThis.location.href = "index.html";
+          }, 500);
+        },
+
+        checkInstallState() {
+          const banner = document.getElementById("install-banner");
+
+          const isStandalone =
+            globalThis.matchMedia("(display-mode: standalone)").matches ||
+            globalThis.navigator.standalone === true ||
+            document.referrer.includes("android-app://") ||
+            localStorage.getItem("pwa_installed") === "true";
+
+          if (isStandalone) {
+            banner.classList.add("hidden");
+            return;
+          }
+
+          globalThis.addEventListener("beforeinstallprompt", (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            banner.classList.remove("hidden");
+          });
+
+          globalThis.addEventListener("appinstalled", () => {
+            banner.classList.add("hidden");
+            deferredPrompt = null;
+            localStorage.setItem("pwa_installed", "true");
+            this.showToast("App installed successfully!", "success");
+          });
+        },
+
+        async installApp() {
+          if (!deferredPrompt) {
+            this.showToast("Install not available", "error");
+            return;
+          }
+
+          deferredPrompt.prompt();
+          const { outcome } = await deferredPrompt.userChoice;
+
+          if (outcome === "accepted") {
+            localStorage.setItem("pwa_installed", "true");
+          }
+          deferredPrompt = null;
+        },
+
+        dismissInstall() {
+          const banner = document.getElementById("install-banner");
+          banner.classList.add("hidden");
+          sessionStorage.setItem("install_dismissed", "true");
+        },
+      };
+
+      document.addEventListener("DOMContentLoaded", () => Auth.init());
+    </script>
+  </body>
+</html>
