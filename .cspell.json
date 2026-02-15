@@ -1,0 +1,17 @@
+{
+    "words": [
+        "dotenv",
+        "generativelanguage",
+        "uvicorn",
+        "fastapi",
+        "websockets",
+        "pydantic",
+        "starlette",
+        "sqlalchemy",
+        "uvloop",
+        "Pbujnu"
+    ],
+    "ignorePaths": [
+        "**/.env"
+    ]
+}

@@ -10,6 +10,9 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 import websockets
+from dotenv import load_dotenv
+
+load_dotenv()
 
 GEMINI_BIDI_WS_BASE = (
     "wss://generativelanguage.googleapis.com/ws/"
@@ -135,7 +138,11 @@ if (WEB_ROOT / "js").exists():
 if (WEB_ROOT / "css").exists():
     app.mount("/css", StaticFiles(directory=str(WEB_ROOT / "css")), name="css")
 if (WEB_ROOT / "admin").exists():
-    app.mount("/admin", StaticFiles(directory=str(WEB_ROOT / "admin"), html=True), name="admin")
+    app.mount(
+        "/admin",
+        StaticFiles(directory=str(WEB_ROOT / "admin"), html=True),
+        name="admin",
+    )
 
 
 @app.get("/")
