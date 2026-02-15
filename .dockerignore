@@ -1,0 +1,8 @@
+.git
+.DS_Store
+node_modules
+.next
+**/.next
+maxcode-vibe
+**/__pycache__
+**/*.pyc
