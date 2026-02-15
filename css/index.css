@@ -380,10 +380,17 @@ pre,
 
 /* Install Banner */
 .install-banner {
-    transition: transform 0.3s ease, opacity 0.3s ease;
+    transition: opacity 0.25s ease;
 }
 .install-banner.hidden {
     display: none;
+}
+
+#app.install-blurred {
+    filter: blur(8px);
+    pointer-events: none;
+    user-select: none;
+    transition: filter 0.25s ease;
 }
 
 #toast-container>div {

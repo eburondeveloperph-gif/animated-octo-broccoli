@@ -2575,7 +2575,27 @@ class SuccesApp {
     if (!ok) throw new Error("copy failed");
   }
 
-  // PWA Install Banner
+  showInstallPrompt() {
+    const banner = document.getElementById("install-banner");
+    const appRoot = document.getElementById("app");
+    if (banner) {
+      banner.classList.remove("hidden");
+      banner.setAttribute("aria-hidden", "false");
+    }
+    if (appRoot) appRoot.classList.add("install-blurred");
+  }
+
+  hideInstallPrompt() {
+    const banner = document.getElementById("install-banner");
+    const appRoot = document.getElementById("app");
+    if (banner) {
+      banner.classList.add("hidden");
+      banner.setAttribute("aria-hidden", "true");
+    }
+    if (appRoot) appRoot.classList.remove("install-blurred");
+  }
+
+  // PWA Install Modal
   checkInstallState() {
     const banner = document.getElementById("install-banner");
     if (!banner) return;
@@ -2587,18 +2607,19 @@ class SuccesApp {
       localStorage.getItem("pwa_installed") === "true";
 
     if (isStandalone) {
-      banner.classList.add("hidden");
+      this.hideInstallPrompt();
       return;
     }
 
     globalThis.addEventListener("beforeinstallprompt", (e) => {
       e.preventDefault();
       this.deferredPrompt = e;
-      banner.classList.remove("hidden");
+      if (sessionStorage.getItem("install_dismissed") === "true") return;
+      this.showInstallPrompt();
     });
 
     globalThis.addEventListener("appinstalled", () => {
-      banner.classList.add("hidden");
+      this.hideInstallPrompt();
       this.deferredPrompt = null;
       localStorage.setItem("pwa_installed", "true");
       this.showToast("App installed successfully!", "success");
@@ -2619,12 +2640,11 @@ class SuccesApp {
       this.showToast("Installing...", "success");
     }
     this.deferredPrompt = null;
-    document.getElementById("install-banner").classList.add("hidden");
+    this.hideInstallPrompt();
   }
 
   dismissInstall() {
-    const banner = document.getElementById("install-banner");
-    if (banner) banner.classList.add("hidden");
+    this.hideInstallPrompt();
     sessionStorage.setItem("install_dismissed", "true");
   }
 
