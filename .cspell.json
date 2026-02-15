@@ -9,7 +9,9 @@
         "starlette",
         "sqlalchemy",
         "uvloop",
-        "Pbujnu"
+        "Pbujnu",
+        "pycache",
+        "gemini"
     ],
     "ignorePaths": [
         "**/.env"
