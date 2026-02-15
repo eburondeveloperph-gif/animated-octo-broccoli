@@ -78,34 +78,47 @@
   </head>
 
   <body class="antialiased text-gray-800">
-    <!-- Install App Banner -->
+    <!-- Install App Modal -->
     <div
       id="install-banner"
-      class="install-banner hidden fixed top-0 left-0 right-0 z-50 px-4 py-3 shadow-lg bg-gradient-to-r from-blue-600 to-indigo-600"
+      class="install-banner hidden fixed inset-0 z-[70] p-5 flex items-center justify-center"
+      aria-hidden="true"
     >
-      <div class="max-w-lg mx-auto flex items-center justify-between gap-3">
-        <div class="flex items-center gap-3">
+      <div
+        class="absolute inset-0 bg-slate-900/35 backdrop-blur-md"
+        onclick="App.dismissInstall()"
+      ></div>
+      <div
+        class="relative w-full max-w-sm rounded-3xl border border-white/70 bg-white/95 p-6 shadow-2xl animate-slide-up"
+      >
+        <button
+          onclick="App.dismissInstall()"
+          title="Dismiss"
+          class="absolute right-3 top-3 w-8 h-8 rounded-full text-gray-400 hover:text-gray-700 hover:bg-gray-100 transition-colors"
+        >
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div class="flex flex-col items-center text-center">
           <img
             src="pwa_icon.png"
             alt="Succes"
-            class="w-10 h-10 rounded-lg shadow-md"
+            class="w-20 h-20 rounded-2xl shadow-lg mb-4"
           />
-          <div class="text-white">
-            <p class="font-semibold text-sm">Install Succes</p>
-            <p class="text-xs text-white/70">Add to home screen</p>
-          </div>
+          <p class="text-lg font-black text-gray-900">Install Succes</p>
+          <p class="text-sm text-gray-500 mt-1">
+            Add this app to your home screen for faster access.
+          </p>
         </div>
-        <div class="flex items-center gap-2">
+        <div class="mt-6 grid grid-cols-2 gap-3">
           <button
             onclick="App.dismissInstall()"
-            class="text-white/70 hover:text-white px-2 py-1 text-sm"
-            title="Dismiss"
+            class="py-3 rounded-xl bg-gray-100 text-gray-600 font-semibold hover:bg-gray-200 transition-colors"
           >
-            <i class="fa-solid fa-xmark"></i>
+            Not now
           </button>
           <button
             onclick="App.installApp()"
-            class="bg-white text-blue-600 font-semibold px-4 py-2 rounded-lg text-sm shadow-md hover:bg-blue-50 transition-all"
+            class="py-3 rounded-xl bg-blue-600 text-white font-semibold hover:bg-blue-700 transition-colors shadow-lg shadow-blue-500/20"
           >
             Install
           </button>
@@ -1023,10 +1036,10 @@
                 </div>
                 <div>
                   <h3 class="text-lg font-bold text-gray-900">
-                    Audio Settings
+                    Audio & Language Settings
                   </h3>
                   <p class="text-xs text-gray-500">
-                    Configure input & output devices
+                    Configure devices and preferred language
                   </p>
                 </div>
               </div>
@@ -1126,6 +1139,41 @@
                   <i class="fa-solid fa-play"></i>
                   Test Speaker
                 </button>
+              </div>
+
+              <!-- Language Selection -->
+              <div class="space-y-3">
+                <label
+                  for="language-select"
+                  class="flex items-center gap-2 text-sm font-semibold text-gray-700"
+                >
+                  <i class="fa-solid fa-language text-purple-500"></i>
+                  Language
+                </label>
+                <div class="relative">
+                  <select
+                    id="language-select"
+                    title="Select your language"
+                    class="w-full appearance-none bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 pr-10 text-sm text-gray-800 focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 transition-all cursor-pointer"
+                  >
+                    <option value="en">Loading languages...</option>
+                  </select>
+                  <div
+                    class="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-gray-400"
+                  >
+                    <i class="fa-solid fa-chevron-down text-xs"></i>
+                  </div>
+                </div>
+                <button
+                  onclick="App.saveLanguageSettings()"
+                  class="w-full py-2.5 px-4 text-sm font-semibold text-purple-600 bg-purple-50 rounded-xl hover:bg-purple-100 transition-colors flex items-center justify-center gap-2"
+                >
+                  <i class="fa-solid fa-check"></i>
+                  Save Language
+                </button>
+                <p class="text-[11px] text-gray-500">
+                  Applied to translation, speech model language, and teacher/student routing.
+                </p>
               </div>
 
               <!-- Info Note -->

@@ -211,25 +211,20 @@
         z-index: 10;
       }
 
-      /* Install Banner */
+      /* Install Modal */
       .install-banner {
-        background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
-        animation: slideDown 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-      }
-
-      @keyframes slideDown {
-        0% {
-          transform: translateY(-100%);
-          opacity: 0;
-        }
-        100% {
-          transform: translateY(0);
-          opacity: 1;
-        }
+        transition: opacity 0.25s ease;
       }
 
       .install-banner.hidden {
         display: none;
+      }
+
+      #app.install-blurred {
+        filter: blur(8px);
+        pointer-events: none;
+        user-select: none;
+        transition: filter 0.25s ease;
       }
 
       #toast-container > div {
@@ -244,33 +239,47 @@
   </head>
 
   <body class="antialiased text-gray-800">
-    <!-- Install App Banner -->
+    <!-- Install App Modal -->
     <div
       id="install-banner"
-      class="install-banner hidden fixed top-0 left-0 right-0 z-50 px-4 py-3 shadow-lg"
+      class="install-banner hidden fixed inset-0 z-[70] p-5 flex items-center justify-center"
+      aria-hidden="true"
     >
-      <div class="max-w-lg mx-auto flex items-center justify-between gap-3">
-        <div class="flex items-center gap-3">
+      <div
+        class="absolute inset-0 bg-slate-900/35 backdrop-blur-md"
+        onclick="Auth.dismissInstall()"
+      ></div>
+      <div
+        class="relative w-full max-w-sm rounded-3xl border border-white/70 bg-white/95 p-6 shadow-2xl animate-slide-up"
+      >
+        <button
+          onclick="Auth.dismissInstall()"
+          title="Dismiss"
+          class="absolute right-3 top-3 w-8 h-8 rounded-full text-gray-400 hover:text-gray-700 hover:bg-gray-100 transition-colors"
+        >
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div class="flex flex-col items-center text-center">
           <img
             src="pwa_icon.png"
             alt="Succes"
-            class="w-10 h-10 rounded-lg shadow-md"
+            class="w-20 h-20 rounded-2xl shadow-lg mb-4"
           />
-          <div class="text-white">
-            <p class="font-semibold text-sm">Install Succes</p>
-            <p class="text-xs text-white/70">Add to home screen</p>
-          </div>
+          <p class="text-lg font-black text-gray-900">Install Succes</p>
+          <p class="text-sm text-gray-500 mt-1">
+            Add this app to your home screen for faster access.
+          </p>
         </div>
-        <div class="flex items-center gap-2">
+        <div class="mt-6 grid grid-cols-2 gap-3">
           <button
             onclick="Auth.dismissInstall()"
-            class="text-white/70 hover:text-white px-2 py-1 text-sm"
+            class="py-3 rounded-xl bg-gray-100 text-gray-600 font-semibold hover:bg-gray-200 transition-colors"
           >
-            <i class="fa-solid fa-xmark"></i>
+            Not now
           </button>
           <button
             onclick="Auth.installApp()"
-            class="bg-white text-blue-600 font-semibold px-4 py-2 rounded-lg text-sm shadow-md hover:bg-blue-50 transition-all"
+            class="py-3 rounded-xl bg-blue-600 text-white font-semibold hover:bg-blue-700 transition-colors shadow-lg shadow-blue-500/20"
           >
             Install
           </button>
@@ -988,28 +997,77 @@
           }, 500);
         },
 
-        checkInstallState() {
+        showInstallPrompt() {
           const banner = document.getElementById("install-banner");
+          const appRoot = document.getElementById("app");
+          if (banner) {
+            banner.classList.remove("hidden");
+            banner.setAttribute("aria-hidden", "false");
+          }
+          if (appRoot) appRoot.classList.add("install-blurred");
+        },
 
+        hideInstallPrompt() {
+          const banner = document.getElementById("install-banner");
+          const appRoot = document.getElementById("app");
+          if (banner) {
+            banner.classList.add("hidden");
+            banner.setAttribute("aria-hidden", "true");
+          }
+          if (appRoot) appRoot.classList.remove("install-blurred");
+        },
+
+        async detectInstalledPWA() {
           const isStandalone =
             globalThis.matchMedia("(display-mode: standalone)").matches ||
             globalThis.navigator.standalone === true ||
-            document.referrer.includes("android-app://") ||
-            localStorage.getItem("pwa_installed") === "true";
+            document.referrer.includes("android-app://");
 
           if (isStandalone) {
-            banner.classList.add("hidden");
+            localStorage.setItem("pwa_installed", "true");
+            return true;
+          }
+
+          if (localStorage.getItem("pwa_installed") === "true") {
+            return true;
+          }
+
+          if (typeof navigator.getInstalledRelatedApps === "function") {
+            try {
+              const relatedApps = await navigator.getInstalledRelatedApps();
+              if (Array.isArray(relatedApps) && relatedApps.length > 0) {
+                localStorage.setItem("pwa_installed", "true");
+                return true;
+              }
+            } catch (e) {
+              // Ignore unsupported/blocked related app checks.
+            }
+          }
+
+          return false;
+        },
+
+        async checkInstallState() {
+          const banner = document.getElementById("install-banner");
+          if (!banner) return;
+
+          const isInstalled = await this.detectInstalledPWA();
+
+          if (isInstalled) {
+            this.hideInstallPrompt();
             return;
           }
 
           globalThis.addEventListener("beforeinstallprompt", (e) => {
             e.preventDefault();
             deferredPrompt = e;
-            banner.classList.remove("hidden");
+            if (localStorage.getItem("pwa_installed") === "true") return;
+            if (sessionStorage.getItem("install_dismissed") === "true") return;
+            this.showInstallPrompt();
           });
 
           globalThis.addEventListener("appinstalled", () => {
-            banner.classList.add("hidden");
+            this.hideInstallPrompt();
             deferredPrompt = null;
             localStorage.setItem("pwa_installed", "true");
             this.showToast("App installed successfully!", "success");
@@ -1029,11 +1087,11 @@
             localStorage.setItem("pwa_installed", "true");
           }
           deferredPrompt = null;
+          this.hideInstallPrompt();
         },
 
         dismissInstall() {
-          const banner = document.getElementById("install-banner");
-          banner.classList.add("hidden");
+          this.hideInstallPrompt();
           sessionStorage.setItem("install_dismissed", "true");
         },
       };
