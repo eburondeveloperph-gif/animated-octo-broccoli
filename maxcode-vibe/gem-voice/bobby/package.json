@@ -1,0 +1,13 @@
+{
+  "name": "bobby-image-operator",
+  "version": "1.0.0",
+  "description": "Telephone-style image generation operator using Ollama prompt enhancement and local Hugging Face model inference.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "type": "commonjs",
+  "engines": {
+    "node": ">=18"
+  }
+}

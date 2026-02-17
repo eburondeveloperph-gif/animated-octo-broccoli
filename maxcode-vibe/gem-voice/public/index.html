@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <title>iOS Phone & Messages</title>
+    <link rel="stylesheet" href="/styles.css?v=20260218-voice1" />
+  </head>
+  <body>
+    <div class="app-container">
+      <section id="historyView" class="view hidden">
+        <h1>Recents</h1>
+        <ul class="history-list">
+          <li class="history-item">
+            <div class="history-info">
+              <h2 class="missed">Nova Operator</h2>
+              <span class="subtext">Callback report</span>
+            </div>
+            <span class="subtext">Now</span>
+          </li>
+          <li class="history-item">
+            <div class="history-info">
+              <h2>Task Queue</h2>
+              <span class="subtext">Execution events</span>
+            </div>
+            <span class="subtext">Today</span>
+          </li>
+          <li class="history-item">
+            <div class="history-info">
+              <h2>Bobby Image Operator</h2>
+              <span class="subtext">Image generation</span>
+            </div>
+            <span class="subtext">Today</span>
+          </li>
+        </ul>
+      </section>
+
+      <section id="dialView" class="view active-view">
+        <div class="keypad-display">
+          <div id="dialDisplay" class="dial-input">+___ __ ___ ____</div>
+          <button class="add-number-txt" id="addNumberBtn" type="button">Add Number</button>
+          <p class="status-line" id="operatorStatus">Dial 54321 then call.</p>
+          <p class="status-note" id="latestUpdate">Operator idle.</p>
+        </div>
+
+        <div class="dial-grid" id="keypad">
+          <button class="dial-btn" type="button" data-value="1"><span class="num">1</span><span class="sub">&nbsp;</span></button>
+          <button class="dial-btn" type="button" data-value="2"><span class="num">2</span><span class="sub">ABC</span></button>
+          <button class="dial-btn" type="button" data-value="3"><span class="num">3</span><span class="sub">DEF</span></button>
+
+          <button class="dial-btn" type="button" data-value="4"><span class="num">4</span><span class="sub">GHI</span></button>
+          <button class="dial-btn" type="button" data-value="5"><span class="num">5</span><span class="sub">JKL</span></button>
+          <button class="dial-btn" type="button" data-value="6"><span class="num">6</span><span class="sub">MNO</span></button>
+
+          <button class="dial-btn" type="button" data-value="7"><span class="num">7</span><span class="sub">PQRS</span></button>
+          <button class="dial-btn" type="button" data-value="8"><span class="num">8</span><span class="sub">TUV</span></button>
+          <button class="dial-btn" type="button" data-value="9"><span class="num">9</span><span class="sub">WXYZ</span></button>
+
+          <button class="dial-btn" type="button" data-value="*"><span class="num">*</span><span class="sub">&nbsp;</span></button>
+          <button class="dial-btn" type="button" data-value="0"><span class="num">0</span><span class="sub">+</span></button>
+          <button class="dial-btn" type="button" data-value="#"><span class="num">#</span><span class="sub">&nbsp;</span></button>
+        </div>
+
+        <div class="call-action-row">
+          <button class="call-btn" id="callBtn" type="button" aria-label="Call operator">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path
+                d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"
+              />
+            </svg>
+          </button>
+          <button class="backspace-btn" id="backspaceBtn" type="button" aria-label="Delete digit">
+            <svg width="30" height="24" viewBox="0 0 44 32" fill="none" aria-hidden="true">
+              <path
+                d="M14.5 2C13.5 2 12.5 2.5 12 3.5L2 16L12 28.5C12.5 29.5 13.5 30 14.5 30H40C41.6569 30 43 28.6569 43 27V5C43 3.34315 41.6569 2 40 2H14.5Z"
+                fill="#D1D1D6"
+              />
+              <path d="M32 10L22 22M22 10L32 22" stroke="#000" stroke-width="2.5" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="runtime-controls hidden" id="runtimeControls">
+          <button class="runtime-btn" type="button" id="talkBtn" aria-pressed="false">
+            <svg class="small-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+              <rect x="9" y="4.1" width="6" height="10.3" rx="3" />
+              <path d="M7.2 11.2a4.8 4.8 0 0 0 9.6 0" />
+              <path d="M12 16v3.2" />
+              <path d="M9.5 19.2h5" />
+            </svg>
+            <span id="talkBtnLabel">Auto Talk</span>
+          </button>
+          <button class="runtime-btn hidden" type="button" id="recordClipBtn">
+            <svg class="small-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+              <circle cx="12" cy="12" r="7.4" />
+              <circle cx="12" cy="12" r="2.6" fill="currentColor" stroke="none" />
+            </svg>
+            Record Clip
+          </button>
+          <button class="runtime-btn danger" type="button" id="hangupBtn">
+            <svg class="small-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+              <path d="M4.9 16.4c4.4-3 9.8-3 14.2 0" />
+              <path d="m6.8 15.2-2.3 3.8" />
+              <path d="m17.2 15.2 2.3 3.8" />
+            </svg>
+            End Call
+          </button>
+          <input type="file" id="micFallbackInput" class="hidden" accept="audio/*" capture />
+        </div>
+      </section>
+
+      <section id="messagesView" class="view hidden">
+        <div class="chat-header">
+          <div class="chat-title">
+            <span class="subtext">Operator</span>
+            <h2>Nova</h2>
+          </div>
+          <div class="header-actions">
+            <button class="logs-toggle-btn" type="button" id="taskLogsBtn" aria-label="Toggle task logs panel">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                <path d="M4 5h16M4 9h16M4 13h10M4 17h8M17 14v6M14 17h6" />
+              </svg>
+              <span class="logs-badge hidden" id="taskLogsBadge">0</span>
+            </button>
+            <a
+              class="logs-link-btn hidden"
+              id="taskLogsLink"
+              href="#"
+              target="_blank"
+              rel="noopener"
+              aria-label="Open current Gemini task logs"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                <path d="M7 17 17 7" />
+                <path d="M8 7h9v9" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="mode-toggle">
+          <button type="button" class="mode-btn is-active" id="modeChatBtn">Chat</button>
+          <button type="button" class="mode-btn" id="modeExecuteBtn">Execute</button>
+        </div>
+
+        <section class="task-logs hidden" id="taskLogsPanel">
+          <div class="task-logs-head">
+            <p>Current Task Logs</p>
+            <button type="button" id="taskLogsRefreshBtn">Refresh</button>
+          </div>
+          <div class="task-logs-list" id="taskLogsList" aria-live="polite"></div>
+        </section>
+
+        <div class="messages-area" id="messageLog" aria-live="polite"></div>
+
+        <form class="input-area" id="messageForm">
+          <button class="voice-input-btn" id="voiceInputBtn" type="button" aria-label="Record voice to text">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+              <rect x="9" y="4.1" width="6" height="10.3" rx="3" />
+              <path d="M7.2 11.2a4.8 4.8 0 0 0 9.6 0" />
+              <path d="M12 16v3.2" />
+              <path d="M9.5 19.2h5" />
+            </svg>
+          </button>
+          <input type="text" class="text-field" id="messageInput" placeholder="Describe the task to execute..." autocomplete="off" />
+          <button class="send-btn" id="sendMessageBtn" type="submit" aria-label="Send message">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" /></svg>
+          </button>
+        </form>
+      </section>
+
+      <nav class="bottom-nav">
+        <button class="nav-item" id="tabRecentsBtn" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+          <span>Recents</span>
+        </button>
+        <button class="nav-item is-active" id="tabDialBtn" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zM6 19c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zM12 3c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zM6 3c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zM18 3c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zM12 11c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zM6 11c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zM18 11c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zM18 19c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>
+          <span>Keypad</span>
+        </button>
+        <button class="nav-item" id="tabMessagesBtn" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/></svg>
+          <span>Messages</span>
+        </button>
+      </nav>
+    </div>
+
+    <section class="incoming hidden" id="incoming">
+      <div class="incoming-card">
+        <p class="incoming-label">Incoming Callback</p>
+        <h2>Operator is calling</h2>
+        <p id="incomingSummary">Task update ready.</p>
+        <div class="incoming-actions">
+          <button type="button" id="answerBtn" class="answer-btn">Answer</button>
+          <button type="button" id="declineBtn" class="decline-btn">Dismiss</button>
+        </div>
+      </div>
+    </section>
+
+    <script src="/app.js?v=20260218-voice5"></script>
+  </body>
+</html>

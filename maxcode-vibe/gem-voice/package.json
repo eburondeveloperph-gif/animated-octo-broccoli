@@ -1,0 +1,16 @@
+{
+  "name": "gem-voice",
+  "version": "1.0.0",
+  "description": "Mobile-first dialer UI that triggers Gemini CLI on a VPS with Deepgram voice I/O.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=18"
+  }
+}

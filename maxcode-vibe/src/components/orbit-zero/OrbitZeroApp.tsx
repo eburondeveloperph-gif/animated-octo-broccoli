@@ -263,7 +263,7 @@ export function OrbitZeroApp() {
   return (
     <div className="relative min-h-screen bg-[linear-gradient(180deg,#fbfbf8_0%,#f2f3f6_60%,#eef1f7_100%)] text-zinc-900 dark:bg-[linear-gradient(180deg,#06080b_0%,#070b12_60%,#06080b_100%)] dark:text-zinc-100">
       <div className="pointer-events-none fixed inset-0 bg-[radial-gradient(circle_at_12%_0%,rgba(56,189,248,0.26),transparent_55%),radial-gradient(circle_at_85%_10%,rgba(34,197,94,0.20),transparent_52%)] dark:bg-[radial-gradient(circle_at_12%_0%,rgba(56,189,248,0.22),transparent_60%),radial-gradient(circle_at_85%_10%,rgba(34,197,94,0.16),transparent_55%)]" />
-      <div className="pointer-events-none fixed inset-0 opacity-30 [background-image:linear-gradient(to_right,rgba(0,0,0,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(0,0,0,0.05)_1px,transparent_1px)] [background-size:72px_72px] dark:opacity-25 dark:[background-image:linear-gradient(to_right,rgba(255,255,255,0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.06)_1px,transparent_1px)]" />
+      <div className="pointer-events-none fixed inset-0 opacity-30 bg-[linear-gradient(to_right,rgba(0,0,0,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(0,0,0,0.05)_1px,transparent_1px)] bg-size-[72px_72px] dark:opacity-25 dark:bg-[linear-gradient(to_right,rgba(255,255,255,0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.06)_1px,transparent_1px)]" />
 
       <div className="relative mx-auto flex min-h-screen max-w-[1200px] flex-col px-4 py-5 sm:px-6">
         <header className="flex items-center justify-between gap-3 rounded-2xl border border-black/10 bg-white/55 px-4 py-3 shadow-sm backdrop-blur dark:border-white/15 dark:bg-black/30">
@@ -274,7 +274,7 @@ export function OrbitZeroApp() {
             <div>
               <div className="flex items-center gap-2">
                 <div className="text-sm font-semibold tracking-tight">Orbit Zero</div>
-                <span className="rounded-full border border-black/10 bg-black/[0.03] px-2 py-0.5 text-[11px] text-zinc-700 dark:border-white/15 dark:bg-white/10 dark:text-zinc-200">
+                <span className="rounded-full border border-black/10 bg-black/3 px-2 py-0.5 text-[11px] text-zinc-700 dark:border-white/15 dark:bg-white/10 dark:text-zinc-200">
                   local
                 </span>
               </div>
@@ -329,7 +329,7 @@ export function OrbitZeroApp() {
                           key={m}
                           type="button"
                           onClick={() => setModelDraft(m)}
-                          className="rounded-lg border border-black/10 bg-black/[0.03] px-2 py-1 text-[11px] font-medium text-zinc-800 transition hover:bg-black/[0.05] dark:border-white/15 dark:bg-white/10 dark:text-zinc-100 dark:hover:bg-white/15"
+                          className="rounded-lg border border-black/10 bg-black/3 px-2 py-1 text-[11px] font-medium text-zinc-800 transition hover:bg-black/5 dark:border-white/15 dark:bg-white/10 dark:text-zinc-100 dark:hover:bg-white/15"
                           title={m}
                         >
                           <span className="font-mono">{m}</span>
@@ -358,7 +358,7 @@ export function OrbitZeroApp() {
                       setModel(ORBIT_ZERO_DEFAULT_MODEL);
                       setModelDraft(ORBIT_ZERO_DEFAULT_MODEL);
                     }}
-                    className="rounded-xl border border-black/10 bg-black/[0.03] px-3 py-2 text-xs font-medium text-zinc-800 transition hover:bg-black/[0.05] dark:border-white/15 dark:bg-white/10 dark:text-zinc-100 dark:hover:bg-white/15"
+                    className="rounded-xl border border-black/10 bg-black/3 px-3 py-2 text-xs font-medium text-zinc-800 transition hover:bg-black/5 dark:border-white/15 dark:bg-white/10 dark:text-zinc-100 dark:hover:bg-white/15"
                   >
                     Reset
                   </button>
@@ -467,6 +467,40 @@ export function OrbitZeroApp() {
 
             <form onSubmit={onSubmit} className="border-t border-black/10 p-3 dark:border-white/15">
               <div className="flex items-end gap-2 rounded-2xl border border-black/10 bg-white/70 p-2 shadow-sm backdrop-blur dark:border-white/15 dark:bg-black/25">
+                <div className="relative mb-2 ml-1 flex items-center justify-center">
+                  <div className="relative">
+                    <select
+                      value={model}
+                      onChange={(e) => setModel(e.target.value)}
+                      className="max-w-[120px] cursor-pointer appearance-none rounded-lg bg-black/5 py-1.5 pl-2 pr-6 text-xs font-medium text-zinc-700 outline-none transition hover:bg-black/10 dark:bg-white/10 dark:text-zinc-200 dark:hover:bg-white/15"
+                      title="Select model"
+                    >
+                      {installedModels?.map((m) => (
+                        <option key={m} value={m}>
+                          {m}
+                        </option>
+                      )) ?? <option value={model}>{model}</option>}
+                      {!installedModels?.includes(model) && (
+                        <option value={model}>{model}</option>
+                      )}
+                    </select>
+                    <div className="pointer-events-none absolute right-1.5 top-1/2 -translate-y-1/2 text-zinc-500 dark:text-zinc-400">
+                      <svg
+                        width="10"
+                        height="10"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <path d="m6 9 6 6 6-6" />
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+
                 <textarea
                   ref={textareaRef}
                   value={input}
@@ -506,7 +540,7 @@ export function OrbitZeroApp() {
                 <button
                   type="button"
                   onClick={() => void sendMessage(input)}
-                  className="hidden items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-medium text-zinc-600 transition hover:bg-black/[0.04] hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-white/10 dark:hover:text-white sm:inline-flex"
+                  className="hidden items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-medium text-zinc-600 transition hover:bg-black/4 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-white/10 dark:hover:text-white sm:inline-flex"
                   disabled={streaming || !input.trim()}
                   title="Quick send"
                 >

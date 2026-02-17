@@ -1,0 +1,379 @@
+:root {
+  --mint-bg: #b8f5e3;
+  --phone-edge: #11131a;
+  --phone-back: #f8f9fc;
+  --ink: #11141c;
+  --muted: #6e7789;
+  --soft-key: #ececf2;
+  --soft-key-pressed: #e1e2ea;
+  --green: #34d35b;
+  --green-dark: #1eaa43;
+  --line: #dfe2eb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: "Manrope", "Avenir Next", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 14% 8%, rgba(255, 255, 255, 0.9), transparent 35%),
+    radial-gradient(circle at 84% 94%, rgba(67, 218, 154, 0.5), transparent 30%),
+    linear-gradient(150deg, #cbf8ea, #a6f0db);
+  padding: 16px 10px;
+}
+
+.device-stage {
+  display: grid;
+  place-items: center;
+}
+
+.phone-shell {
+  width: min(420px, 100%);
+  min-height: calc(100dvh - 32px);
+  border-radius: 44px;
+  border: 8px solid var(--phone-edge);
+  background: var(--phone-back);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.24);
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+
+.status-bar {
+  min-height: 42px;
+  padding: 10px 16px 6px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  font-weight: 700;
+}
+
+.island {
+  width: 114px;
+  height: 30px;
+  border-radius: 999px;
+  background: #060607;
+  justify-self: center;
+}
+
+.bars {
+  justify-self: end;
+  letter-spacing: 0.14em;
+  font-size: 0.8rem;
+}
+
+.screen {
+  padding: 10px 18px 14px;
+  min-height: 0;
+}
+
+.view {
+  height: 100%;
+}
+
+.number-area {
+  text-align: center;
+  padding-top: 8px;
+}
+
+.dial-number {
+  margin: 0;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(1.6rem, 8vw, 2.35rem);
+  letter-spacing: 0.18em;
+}
+
+.hint {
+  margin: 8px 0 4px;
+  color: var(--green-dark);
+  font-size: 0.96rem;
+  font-weight: 700;
+}
+
+.status {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.keypad {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px 18px;
+}
+
+.key {
+  width: min(84px, 22vw);
+  height: min(84px, 22vw);
+  margin: 0 auto;
+  border: 0;
+  border-radius: 50%;
+  background: var(--soft-key);
+  display: grid;
+  place-content: center;
+  transition: transform 120ms ease, background 120ms ease;
+}
+
+.key:active {
+  transform: scale(0.97);
+  background: var(--soft-key-pressed);
+}
+
+.key span {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(1.9rem, 6.4vw, 2.2rem);
+}
+
+.key small {
+  margin-top: 2px;
+  font-size: 0.82rem;
+  letter-spacing: 0.2em;
+}
+
+.actions {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+}
+
+.call-btn {
+  grid-column: 2;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  border: 0;
+  color: #fff;
+  background: linear-gradient(165deg, #43dc69, #22bc4a);
+  box-shadow: 0 10px 18px rgba(34, 188, 74, 0.3);
+  display: grid;
+  place-items: center;
+}
+
+.call-btn svg,
+.clear-btn svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.clear-btn {
+  justify-self: end;
+  border: 0;
+  border-radius: 999px;
+  min-height: 32px;
+  min-width: 32px;
+  background: #e5e6ed;
+  color: #1f2531;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.operator-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.operator-head h1 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.operator-head p {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.hangup {
+  border: 1px solid #ffc8cc;
+  color: #bf3e46;
+  background: #ffe9eb;
+  border-radius: 999px;
+  min-height: 34px;
+  padding: 0 12px;
+  font-weight: 700;
+}
+
+#operatorView {
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  gap: 10px;
+}
+
+.log {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: #fff;
+  min-height: 0;
+  overflow: auto;
+  padding: 12px;
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+
+.message {
+  max-width: 92%;
+  border-radius: 14px;
+  padding: 8px 11px;
+  font-size: 0.88rem;
+  line-height: 1.35;
+}
+
+.message.user {
+  margin-left: auto;
+  background: #dcf4e2;
+}
+
+.message.assistant {
+  background: #f2f3f8;
+}
+
+.message.system {
+  background: #fff5df;
+}
+
+.composer {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+}
+
+.composer input {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  min-height: 42px;
+  padding: 0 12px;
+  font-family: inherit;
+  font-size: 0.9rem;
+}
+
+.composer button {
+  border: 0;
+  border-radius: 14px;
+  min-width: 86px;
+  background: #202530;
+  color: #fff;
+  font-weight: 700;
+}
+
+.result {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+  padding: 10px;
+}
+
+.result-title {
+  margin: 0 0 8px;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #677285;
+  font-weight: 800;
+}
+
+.result img {
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid #e4e7f0;
+  display: block;
+}
+
+.result a {
+  margin-top: 8px;
+  display: inline-block;
+  color: var(--green-dark);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.hidden {
+  display: none !important;
+}
+
+@media (max-width: 820px) and (pointer: coarse) {
+  body {
+    padding: 0;
+    background: #f8f9fc;
+  }
+
+  .status-bar {
+    display: none;
+  }
+
+  .phone-shell {
+    width: 100%;
+    min-height: 100dvh;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .screen {
+    padding-top: max(10px, env(safe-area-inset-top));
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  body {
+    padding: 0;
+    background: #f8f9fc;
+  }
+
+  .status-bar {
+    display: none;
+  }
+
+  .phone-shell {
+    width: 100%;
+    min-height: 100dvh;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .screen {
+    padding-top: max(10px, env(safe-area-inset-top));
+  }
+}
+
+body.device-mobile {
+  padding: 0;
+  background: #f8f9fc;
+}
+
+body.device-mobile .status-bar {
+  display: none;
+}
+
+body.device-mobile .phone-shell {
+  width: 100%;
+  min-height: 100dvh;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+body.device-mobile .screen {
+  padding-top: max(10px, env(safe-area-inset-top));
+}
